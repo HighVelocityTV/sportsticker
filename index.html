@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NBC Style Broadcast Ticker</title>
+  <title>HVTV Broadcast Ticker</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -31,57 +31,95 @@
       height: 78px;
       display: flex;
       align-items: stretch;
-      background: linear-gradient(180deg, #0E1B2B 0%, #08111C 100%);
-      border-top: 2px solid #F5B800;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+      background: linear-gradient(180deg, #0B1924 0%, #060F17 100%);
+      border-top: 2px solid #D4E137;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.85);
       color: #FFFFFF;
     }
 
-    /* Far-Left Sponsor Box (Sonic Red Block) */
-    .sponsor-box {
-      width: 175px;
-      min-width: 175px;
-      background-color: #E4002B;
+    /* Far-Left Black HVTV Box */
+    .left-logo-box {
+      width: 210px;
+      min-width: 210px;
+      background-color: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 16px;
+      padding: 10px 20px;
     }
 
-    .sponsor-box img {
+    .left-logo-box img {
       max-width: 100%;
+      max-height: 52px;
+      object-fit: contain;
+    }
+
+    .hvtv-fallback {
+      font-size: 34px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+    }
+
+    .hvtv-fallback::before {
+      content: "≡";
+      color: #E4002B;
+      margin-right: 4px;
+      font-style: italic;
+    }
+
+    /* Series Logo Slot with Downward Pointer */
+    .series-box {
+      position: relative;
+      width: 220px;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+    }
+
+    /* Small Downward Triangle Notch on Top Border */
+    .series-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid #D4E137;
+    }
+
+    .series-box img {
+      max-width: 175px;
       max-height: 54px;
       object-fit: contain;
     }
 
-    .sponsor-text {
-      font-size: 24px;
+    .series-fallback {
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 1px;
       text-transform: uppercase;
-      color: #FFFFFF;
-    }
-
-    /* Series / Category Label ("CUP SERIES") */
-    .category-box {
-      display: flex;
-      align-items: center;
-      padding: 0 28px 0 32px;
-      font-size: 25px;
-      font-weight: 900;
       letter-spacing: 0.8px;
-      text-transform: uppercase;
       color: #FFFFFF;
-      white-space: nowrap;
+      border: 2px solid #C8D4E3;
+      border-radius: 6px;
+      padding: 6px 14px;
+      background: #08131E;
     }
 
-    /* Center Two-Line News Area */
+    /* Center Two-Line Content Area */
     .headline-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-right: 24px;
+      padding: 0 24px 0 18px;
       overflow: hidden;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -92,101 +130,101 @@
     }
 
     .headline-header {
-      font-size: 19px;
-      font-weight: 500;
-      color: #B8C4D0;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
       line-height: 1.2;
-      margin-bottom: 2px;
+      margin-bottom: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .headline-body {
-      font-size: 23px;
-      font-weight: 700;
-      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 500;
+      color: #D0DBE5;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Right Broadcast Promo Area */
-    .promo-box {
-      width: 480px;
-      min-width: 480px;
-      background: linear-gradient(90deg, rgba(5, 10, 18, 0.45) 0%, rgba(4, 8, 15, 0.92) 25%, #04080F 100%);
+    /* Horizontal Results Row (e.g., 10) */
+    .results-row {
       display: flex;
       align-items: center;
-      padding: 0 32px;
-      gap: 18px;
+      gap: 64px;
     }
 
-    /* Slanted 4-Color Bars */
-    .color-bars {
+    .result-entry {
       display: flex;
-      gap: 4px;
-      transform: skewX(-18deg);
+      align-items: center;
+      gap: 8px;
     }
 
-    .color-bars span {
-      width: 7px;
-      height: 36px;
-      display: block;
-    }
-
-    .bar-yellow { background-color: #F5B800; }
-    .bar-orange { background-color: #FF671F; }
-    .bar-red    { background-color: #E4002B; }
-    .bar-blue   { background-color: #0077C8; }
-
-    .promo-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .promo-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #FFFFFF;
-      line-height: 1.15;
-    }
-
-    .promo-subtitle {
-      font-size: 18px;
+    .result-pos {
+      font-size: 19px;
       font-weight: 700;
-      color: #F5B800;
-      line-height: 1.2;
+      color: #D4E137;
+    }
+
+    .result-num {
+      display: inline-block;
+      padding: 1px 10px;
+      font-size: 19px;
+      font-weight: 900;
+      font-style: italic;
+      border-radius: 3px;
+      transform: skewX(-12deg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Far-Right Logo Slot (iRacing / Broadcast Bug) */
+    .right-logo-box {
+      width: 190px;
+      min-width: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 24px;
+    }
+
+    .right-logo-box img {
+      max-width: 100%;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .right-fallback {
+      font-size: 20px;
+      font-weight: 900;
+      font-style: italic;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      padding: 10px 14px;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
 <body>
 
   <div class="nbc-ticker">
-    <div class="sponsor-box" id="sponsorBox">
-      <span class="sponsor-text" id="sponsorText">SPONSOR</span>
+    <div class="left-logo-box" id="leftLogoBox">
+      <span class="hvtv-fallback">HVTV</span>
     </div>
 
-    <div class="category-box" id="categoryBox">CUP SERIES</div>
+    <div class="series-box" id="seriesBox">
+      <span class="series-fallback">SERIES</span>
+    </div>
 
     <div class="headline-area" id="headlineArea">
       <div class="headline-header" id="headlineHeader">Loading...</div>
       <div class="headline-body" id="headlineBody">Fetching broadcast feed</div>
     </div>
 
-    <div class="promo-box">
-      <div class="color-bars">
-        <span class="bar-yellow"></span>
-        <span class="bar-orange"></span>
-        <span class="bar-red"></span>
-        <span class="bar-blue"></span>
-      </div>
-      <div class="promo-text">
-        <div class="promo-title" id="promoTitle">iSNF Cup Series Live</div>
-        <div class="promo-subtitle" id="promoSubtitle">Mondays at 8 ET • HVTV</div>
-      </div>
+    <div class="right-logo-box" id="rightLogoBox">
+      <span class="right-fallback">iRacing</span>
     </div>
   </div>
 
@@ -200,24 +238,24 @@
         const res = await fetch('feed.json?t=' + Date.now());
         const data = await res.json();
 
-        // Configure Sponsor Box
-        const sponsorBox = document.getElementById('sponsorBox');
-        if (data.sponsor && data.sponsor.enabled === false) {
-          sponsorBox.style.display = 'none';
-        } else if (data.sponsor) {
-          sponsorBox.style.display = 'flex';
-          sponsorBox.style.backgroundColor = data.sponsor.bgColor || '#E4002B';
-          if (data.sponsor.logoUrl) {
-            sponsorBox.innerHTML = `<img src="${data.sponsor.logoUrl}" alt="Sponsor">`;
+        // Left Logo (HVTV)
+        if (data.leftLogo) {
+          const leftBox = document.getElementById('leftLogoBox');
+          if (data.leftLogo.url) {
+            leftBox.innerHTML = `<img src="${data.leftLogo.url}" alt="Left Logo">`;
           } else {
-            sponsorBox.innerHTML = `<span class="sponsor-text">${data.sponsor.text || ''}</span>`;
+            leftBox.innerHTML = `<span class="hvtv-fallback">${data.leftLogo.fallbackText || 'HVTV'}</span>`;
           }
         }
 
-        // Configure Promo Area
-        if (data.promo) {
-          document.getElementById('promoTitle').textContent = data.promo.title || '';
-          document.getElementById('promoSubtitle').textContent = data.promo.subtitle || '';
+        // Right Logo (iRacing)
+        if (data.rightLogo) {
+          const rightBox = document.getElementById('rightLogoBox');
+          if (data.rightLogo.url) {
+            rightBox.innerHTML = `<img src="${data.rightLogo.url}" alt="Right Logo">`;
+          } else {
+            rightBox.innerHTML = `<span class="right-fallback">${data.rightLogo.fallbackText || 'iRacing'}</span>`;
+          }
         }
 
         if (data.delaySeconds) {
@@ -236,9 +274,32 @@
 
     function showItem(index) {
       const item = items[index];
-      document.getElementById('categoryBox').textContent = item.category || '';
-      document.getElementById('headlineHeader').textContent = item.header || '';
-      document.getElementById('headlineBody').textContent = item.body || '';
+      const seriesBox = document.getElementById('seriesBox');
+      const headerEl = document.getElementById('headlineHeader');
+      const bodyEl = document.getElementById('headlineBody');
+
+      // Update Series Logo or Badge
+      if (item.seriesLogoUrl) {
+        seriesBox.innerHTML = `<img src="${item.seriesLogoUrl}" alt="Series Logo">`;
+      } else {
+        seriesBox.innerHTML = `<span class="series-fallback">${item.seriesFallback || 'SERIES'}</span>`;
+      }
+
+      // Update Top Header Line
+      headerEl.textContent = item.header || '';
+
+      // Render Results Badges OR Standard Text Line
+      if (Array.isArray(item.results) && item.results.length > 0) {
+        const badgesHtml = item.results.map(r => `
+          <div class="result-entry">
+            <span class="result-pos">${r.pos}</span>
+            <span class="result-num" style="background-color: ${r.numBg || '#E4002B'}; color: ${r.numColor || '#FFFFFF'};">${r.num}</span>
+          </div>
+        `).join('');
+        bodyEl.innerHTML = `<div class="results-row">${badgesHtml}</div>`;
+      } else {
+        bodyEl.textContent = item.body || '';
+      }
     }
 
     function nextItem() {
