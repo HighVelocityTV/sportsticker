@@ -1,84 +1,257 @@
-<!doctype html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Sports Ticker Directive Demo</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBC Style Broadcast Ticker</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        <link rel="stylesheet" type="text/css" href="styles/main.css">
-        <link rel="stylesheet" type="text/css" href="styles/sportsticker.css">
-        <script src="scripts/prefix-free-min.js"></script>
-        <script src="scripts/prefix-free-dynamic-dom-min.js"></script>
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+    }
 
-    </head>
-    <body>
-        <div id="main-container">
-            <h1>Sports Ticker Angular Directive Demo</h1>
+    /* Main Bottom Ticker Bar */
+    .nbc-ticker {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 78px;
+      display: flex;
+      align-items: stretch;
+      background: linear-gradient(180deg, #0E1B2B 0%, #08111C 100%);
+      border-top: 2px solid #F5B800;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+      color: #FFFFFF;
+    }
 
-            <p>A responsive (screen width &gt; 767px) approximation of a sports news ticker, built with HTML5 and
-                Angular.js.</p>
+    /* Far-Left Sponsor Box (Sonic Red Block) */
+    .sponsor-box {
+      width: 175px;
+      min-width: 175px;
+      background-color: #E4002B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+    }
 
-            <p>NOTE: Ticker does NOT display on mobile phones (this is intentional), and performance is not optimized for non-desktop experiences.</p>
-            <p>This was mainly just a fun side-project for me to teach myself more about CSS animations and Angular.</p>
+    .sponsor-box img {
+      max-width: 100%;
+      max-height: 54px;
+      object-fit: contain;
+    }
 
-            <h3>View on GitHub</h3>
+    .sponsor-text {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
 
-            <p>Code available under MIT license.</p>
+    /* Series / Category Label ("CUP SERIES") */
+    .category-box {
+      display: flex;
+      align-items: center;
+      padding: 0 28px 0 32px;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
 
-            <p>Acknowledgements:
-                <a href="http://jquery.com">jquery</a>,
-                <a href="http://angularjs.org">angular</a>,
-                <a href="http://modernizr.com">modernizr</a>,
-                <a href="http://srobbin.com/jquery-plugins/backstretch/">backstretch</a>,
-                <a href="http://leaverou.github.io/prefixfree/">prefix-free</a>,
-                <a href="http://necolas.github.io/normalize.css/">normalize.css</a>,
-                <a href="https://github.com/ospreydawn/nfllogoredesign">faux NFL logos</a></p>
-            <!-- AddThis Button BEGIN -->
-            <div class="addthis_toolbox addthis_default_style addthis_32x32_style">
-                <a class="addthis_button_facebook"></a>
-                <a class="addthis_button_twitter"></a>
-                <a class="addthis_button_google_plusone_share"></a>
-                <a class="addthis_button_email"></a>
-                <a class="addthis_button_compact"></a><a class="addthis_counter addthis_bubble_style"></a>
-            </div>
-            <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=teddyruxpin2000"></script>
-            <!-- AddThis Button END -->
-            <hr/>
-            <p style="font-size:small">Copyright &copy 2013 <a style="text-decoration:none"
-                                                               href="mailto:paul(removethis)pullen@gmail.com">Paul Pullen</a>
-            </p>
+    /* Center Two-Line News Area */
+    .headline-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 24px;
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
 
-            <p style="font-size:small">This site is not affiliated with or endorsed by any professional sports organization,
-                corporation, or other business entity.</p>
-        </div>
+    .headline-area.fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
 
-        <!--sportsticker directive-->
-        <div ng-app="sportsTickerDemo" ng-controller="TickerFeedCtrl">
-            <sportsticker feed="feed" message-delay="4000" scroll-speed-factor="6.25"></sportsticker>
-        </div>
+    .headline-header {
+      font-size: 19px;
+      font-weight: 500;
+      color: #B8C4D0;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
-        <!--<script>-->
-        <!--var _gaq=[['_setAccount','UA-XXXXX-X'],['_trackPageview']];-->
-        <!--(function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];-->
-        <!--g.src='//www.google-analytics.com/ga.js';-->
-        <!--s.parentNode.insertBefore(g,s)}(document,'script'));-->
-        <!--</script>-->
+    .headline-body {
+      font-size: 23px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        <script src="bower_components/jquery/jquery.js"></script>
-        <script src="bower_components/angular/angular.js"></script>
-        <script src="bower_components/angular-sanitize/angular-sanitize.js"></script>
-        <script src="bower_components/modernizr/modernizr.js"></script>
-        <script src="scripts/sportsTickerDemo.js"></script>
-        <script src="scripts/sportsTickerModule.js"></script>
-        <script src="scripts/jquery-backstretch.min.js"></script>
+    /* Right Broadcast Promo Area */
+    .promo-box {
+      width: 480px;
+      min-width: 480px;
+      background: linear-gradient(90deg, rgba(5, 10, 18, 0.45) 0%, rgba(4, 8, 15, 0.92) 25%, #04080F 100%);
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      gap: 18px;
+    }
 
-        <script type="text/javascript">
-            $(function () {
-                $.backstretch("images/sportscenter-bg.png");
-            });
-        </script>
-    </body>
+    /* Slanted 4-Color Bars */
+    .color-bars {
+      display: flex;
+      gap: 4px;
+      transform: skewX(-18deg);
+    }
+
+    .color-bars span {
+      width: 7px;
+      height: 36px;
+      display: block;
+    }
+
+    .bar-yellow { background-color: #F5B800; }
+    .bar-orange { background-color: #FF671F; }
+    .bar-red    { background-color: #E4002B; }
+    .bar-blue   { background-color: #0077C8; }
+
+    .promo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .promo-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .promo-subtitle {
+      font-size: 18px;
+      font-weight: 700;
+      color: #F5B800;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nbc-ticker">
+    <div class="sponsor-box" id="sponsorBox">
+      <span class="sponsor-text" id="sponsorText">SPONSOR</span>
+    </div>
+
+    <div class="category-box" id="categoryBox">CUP SERIES</div>
+
+    <div class="headline-area" id="headlineArea">
+      <div class="headline-header" id="headlineHeader">Loading...</div>
+      <div class="headline-body" id="headlineBody">Fetching broadcast feed</div>
+    </div>
+
+    <div class="promo-box">
+      <div class="color-bars">
+        <span class="bar-yellow"></span>
+        <span class="bar-orange"></span>
+        <span class="bar-red"></span>
+        <span class="bar-blue"></span>
+      </div>
+      <div class="promo-text">
+        <div class="promo-title" id="promoTitle">iSNF Cup Series Live</div>
+        <div class="promo-subtitle" id="promoSubtitle">Mondays at 8 ET • HVTV</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let items = [];
+    let currentIndex = 0;
+    let delayMs = 6000;
+
+    async function loadFeed() {
+      try {
+        const res = await fetch('feed.json?t=' + Date.now());
+        const data = await res.json();
+
+        // Configure Sponsor Box
+        const sponsorBox = document.getElementById('sponsorBox');
+        if (data.sponsor && data.sponsor.enabled === false) {
+          sponsorBox.style.display = 'none';
+        } else if (data.sponsor) {
+          sponsorBox.style.display = 'flex';
+          sponsorBox.style.backgroundColor = data.sponsor.bgColor || '#E4002B';
+          if (data.sponsor.logoUrl) {
+            sponsorBox.innerHTML = `<img src="${data.sponsor.logoUrl}" alt="Sponsor">`;
+          } else {
+            sponsorBox.innerHTML = `<span class="sponsor-text">${data.sponsor.text || ''}</span>`;
+          }
+        }
+
+        // Configure Promo Area
+        if (data.promo) {
+          document.getElementById('promoTitle').textContent = data.promo.title || '';
+          document.getElementById('promoSubtitle').textContent = data.promo.subtitle || '';
+        }
+
+        if (data.delaySeconds) {
+          delayMs = data.delaySeconds * 1000;
+        }
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          items = data.items;
+          showItem(0);
+          setInterval(nextItem, delayMs);
+        }
+      } catch (err) {
+        console.error('Error loading feed.json:', err);
+      }
+    }
+
+    function showItem(index) {
+      const item = items[index];
+      document.getElementById('categoryBox').textContent = item.category || '';
+      document.getElementById('headlineHeader').textContent = item.header || '';
+      document.getElementById('headlineBody').textContent = item.body || '';
+    }
+
+    function nextItem() {
+      const area = document.getElementById('headlineArea');
+      area.classList.add('fade-out');
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % items.length;
+        showItem(currentIndex);
+        area.classList.remove('fade-out');
+      }, 350);
+    }
+
+    loadFeed();
+  </script>
+</body>
 </html>
