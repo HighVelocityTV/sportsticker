@@ -8,463 +8,264 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      overflow: hidden;
+      width: 100%; height: 100%;
+      background: transparent; overflow: hidden;
       font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
     }
-
     .nbc-ticker {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 78px;
-      display: flex;
-      align-items: stretch;
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 78px;
+      display: flex; align-items: stretch;
       background: linear-gradient(180deg, #0B1924 0%, #060F17 100%);
       border-top: 2px solid #D4E137;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.85);
-      color: #FFFFFF;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.85); color: #FFFFFF;
     }
-
     .left-logo-box {
-      width: 210px;
-      min-width: 210px;
-      background-color: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 20px;
+      width: 210px; min-width: 210px; background-color: #000000;
+      display: flex; align-items: center; justify-content: center; padding: 10px 20px;
     }
-
-    .left-logo-box img {
-      max-width: 100%;
-      max-height: 54px;
-      object-fit: contain;
-    }
-
+    .left-logo-box img { max-width: 100%; max-height: 54px; object-fit: contain; }
     .hvtv-fallback {
-      font-size: 34px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 1px;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
+      font-size: 34px; font-weight: 900; font-style: italic;
+      letter-spacing: 1px; color: #FFFFFF; display: flex; align-items: center;
     }
-
-    .hvtv-fallback::before {
-      content: "≡";
-      color: #E4002B;
-      margin-right: 4px;
-      font-style: italic;
-    }
-
+    .hvtv-fallback::before { content: "≡"; color: #E4002B; margin-right: 4px; font-style: italic; }
     .series-box {
-      position: relative;
-      width: 220px;
-      min-width: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 20px;
+      position: relative; width: 220px; min-width: 220px;
+      display: flex; align-items: center; justify-content: center; padding: 8px 20px;
     }
-
     .series-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 12px;
-      width: 0;
-      height: 0;
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-top: 8px solid #D4E137;
+      content: ""; position: absolute; top: 0; right: 12px; width: 0; height: 0;
+      border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #D4E137;
     }
-
-    .series-box img {
-      max-width: 175px;
-      max-height: 56px;
-      object-fit: contain;
-    }
-
+    .series-box img { max-width: 175px; max-height: 56px; object-fit: contain; }
     .series-fallback {
-      font-size: 20px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #FFFFFF;
-      border: 2px solid #C8D4E3;
-      border-radius: 6px;
-      padding: 6px 14px;
-      background: #08131E;
-      white-space: nowrap;
+      font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px;
+      color: #FFFFFF; border: 2px solid #C8D4E3; border-radius: 6px;
+      padding: 6px 14px; background: #08131E; white-space: nowrap;
     }
-
     .headline-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 24px 0 18px;
-      overflow: hidden;
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 24px 0 18px; overflow: hidden;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-
-    .headline-area.fade-out {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
+    .headline-area.fade-out { opacity: 0; transform: translateY(6px); }
     .headline-header {
-      font-size: 21px;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.2;
-      margin-bottom: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 21px; font-weight: 700; color: #FFFFFF; line-height: 1.2;
+      margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .headline-body {
-      font-size: 22px;
-      font-weight: 500;
-      color: #D0DBE5;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 22px; font-weight: 500; color: #D0DBE5; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    /* Horizontal Results / Standings Row */
-    .results-row {
-      display: flex;
-      align-items: center;
-      gap: 44px;
-    }
-
-    .result-entry {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-    }
-
-    .result-pos {
-      font-size: 20px;
-      font-weight: 700;
-      color: #D4E137;
-    }
-
-    /* Plain IRL NBC Broadcast Number Style */
+    .results-row { display: flex; align-items: center; gap: 44px; }
+    .result-entry { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .result-pos { font-size: 20px; font-weight: 700; color: #D4E137; }
     .result-num {
-      display: inline-block;
-      font-size: 22px;
-      font-weight: 900;
-      font-style: italic;
-      color: #FFFFFF;
-      letter-spacing: 0.5px;
-      line-height: 1;
+      display: inline-block; font-size: 22px; font-weight: 900; font-style: italic;
+      color: #FFFFFF; letter-spacing: 0.5px; line-height: 1;
     }
-
     .result-num-img {
-      height: 28px;
-      width: auto;
-      max-width: 68px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+      height: 28px; width: auto; max-width: 68px; object-fit: contain;
+      display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
     }
-
     .result-name {
-      font-size: 22px;
-      font-weight: 700;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      line-height: 1;
+      font-size: 22px; font-weight: 700; color: #FFFFFF;
+      text-transform: uppercase; letter-spacing: 0.4px; line-height: 1;
     }
-
     .right-logo-box {
-      width: 190px;
-      min-width: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 24px;
+      width: 190px; min-width: 190px;
+      display: flex; align-items: center; justify-content: center; padding: 8px 24px;
     }
-
-    .right-logo-box img {
-      max-width: 100%;
-      max-height: 60px;
-      object-fit: contain;
-    }
-
+    .right-logo-box img { max-width: 100%; max-height: 60px; object-fit: contain; }
     .right-fallback {
-      font-size: 20px;
-      font-weight: 900;
-      font-style: italic;
-      color: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      padding: 10px 14px;
-      letter-spacing: 0.5px;
+      font-size: 20px; font-weight: 900; font-style: italic; color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.75); padding: 10px 14px; letter-spacing: 0.5px;
     }
   </style>
 </head>
 <body>
-
   <div class="nbc-ticker">
-    <div class="left-logo-box" id="leftLogoBox">
-      <span class="hvtv-fallback">HVTV</span>
-    </div>
-
-    <div class="series-box" id="seriesBox">
-      <span class="series-fallback">SERIES</span>
-    </div>
-
+    <div class="left-logo-box" id="leftLogoBox"><span class="hvtv-fallback">HVTV</span></div>
+    <div class="series-box" id="seriesBox"><span class="series-fallback">SERIES</span></div>
     <div class="headline-area" id="headlineArea">
       <div class="headline-header" id="headlineHeader">Loading...</div>
       <div class="headline-body" id="headlineBody">Fetching broadcast feed</div>
     </div>
-
-    <div class="right-logo-box" id="rightLogoBox">
-      <span class="right-fallback">iRacing</span>
-    </div>
+    <div class="right-logo-box" id="rightLogoBox"><span class="right-fallback">iRacing</span></div>
   </div>
-
   <script>
-    let items = [];
-    let currentIndex = 0;
-    let delayMs = 6000;
-    let seriesDriverMaps = {};
+    var items = [], currentIndex = 0, delayMs = 6000, seriesDriverMaps = {};
 
     function parseCsvLine(line) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
+      var result = [], current = '', inQuotes = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { result.push(current.trim()); current = ''; }
+        else { current += ch; }
       }
       result.push(current.trim());
       return result;
     }
 
-    async function loadSingleSeriesCsv(seriesKey, csvUrl) {
-      if (!csvUrl || csvUrl.includes('PASTE_')) return;
-      try {
-        const sep = csvUrl.includes('?') ? '&' : '?';
-        const res = await fetch(csvUrl + sep + 't=' + Date.now());
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).filter(r => r.trim() !== '');
-        if (rows.length < 2) return;
-
-        let headerRowIdx = 0;
-        for (let i = 0; i < Math.min(rows.length, 5); i++) {
-          const upper = rows[i].toUpperCase();
-          if (upper.includes('DRIVER ID') || upper.includes('DISPLAY') || upper.includes('LAST')) {
-            headerRowIdx = i;
-            break;
+    function loadSingleSeriesCsv(seriesKey, csvUrl) {
+      if (!csvUrl || csvUrl.indexOf('PASTE_') !== -1) return Promise.resolve();
+      var sep = csvUrl.indexOf('?') !== -1 ? '&' : '?';
+      return fetch(csvUrl + sep + 't=' + Date.now())
+        .then(function(res) { return res.text(); })
+        .then(function(text) {
+          var rows = text.split(/\r?\n/).filter(function(r) { return r.trim() !== ''; });
+          if (rows.length < 2) return;
+          var headerRowIdx = 0;
+          for (var i = 0; i < Math.min(rows.length, 5); i++) {
+            var upper = rows[i].toUpperCase();
+            if (upper.indexOf('DRIVER ID') !== -1 || upper.indexOf('DISPLAY') !== -1 || upper.indexOf('LAST') !== -1) {
+              headerRowIdx = i; break;
+            }
           }
-        }
+          var headers = parseCsvLine(rows[headerRowIdx]).map(function(h) { return h.toUpperCase(); });
+          var idIdx = headers.findIndex(function(h) { return h === 'DRIVER ID' || h.indexOf('DRIVER ID') !== -1; });
+          var lastDisplayIdx = headers.findIndex(function(h) { return h === 'LAST DISPLAY'; });
+          var displayIdx = headers.findIndex(function(h) { return h === 'DISPLAY'; });
+          var lastIdx = headers.findIndex(function(h) { return h === 'LAST'; });
+          if (idIdx === -1) return;
 
-        const headers = parseCsvLine(rows[headerRowIdx]).map(h => h.toUpperCase());
-        const idIdx = headers.findIndex(h => h === 'DRIVER ID' || h.includes('DRIVER ID'));
-        const lastDisplayIdx = headers.findIndex(h => h === 'LAST DISPLAY');
-        const displayIdx = headers.findIndex(h => h === 'DISPLAY');
-        const lastIdx = headers.findIndex(h => h === 'LAST');
-
-        if (idIdx === -1) return;
-
-        seriesDriverMaps[seriesKey] = {};
-        for (let i = headerRowIdx + 1; i < rows.length; i++) {
-          const cols = parseCsvLine(rows[i]);
-          const driverId = (cols[idIdx] || '').trim().toUpperCase();
-          if (!driverId || driverId === 'HEADER') continue;
-
-          let driverName = '';
-          if (lastDisplayIdx !== -1 && cols[lastDisplayIdx]) {
-            driverName = cols[lastDisplayIdx].trim();
-          } else if (displayIdx !== -1 && cols[displayIdx]) {
-            driverName = cols[displayIdx].trim();
-          } else if (lastIdx !== -1 && cols[lastIdx]) {
-            driverName = cols[lastIdx].trim();
+          seriesDriverMaps[seriesKey] = {};
+          for (var j = headerRowIdx + 1; j < rows.length; j++) {
+            var cols = parseCsvLine(rows[j]);
+            var driverId = (cols[idIdx] || '').trim().toUpperCase();
+            if (!driverId || driverId === 'HEADER') continue;
+            var driverName = '';
+            if (lastDisplayIdx !== -1 && cols[lastDisplayIdx]) driverName = cols[lastDisplayIdx].trim();
+            else if (displayIdx !== -1 && cols[displayIdx]) driverName = cols[displayIdx].trim();
+            else if (lastIdx !== -1 && cols[lastIdx]) driverName = cols[lastIdx].trim();
+            if (driverName) seriesDriverMaps[seriesKey][driverId] = driverName;
           }
-
-          if (driverName) {
-            seriesDriverMaps[seriesKey][driverId] = driverName;
-          }
-        }
-      } catch (err) {
-        console.error('Error loading CSV for ' + seriesKey + ':', err);
-      }
+        })
+        .catch(function(err) { console.error('CSV error for ' + seriesKey, err); });
     }
 
-    async function loadAllCsvs(seriesCsvUrls) {
-      if (!seriesCsvUrls || typeof seriesCsvUrls !== 'object') return;
-      const tasks = Object.entries(seriesCsvUrls).map(([key, url]) =>
-        loadSingleSeriesCsv(key.trim().toUpperCase(), url)
-      );
-      await Promise.all(tasks);
+    function loadAllCsvs(urls) {
+      if (!urls || typeof urls !== 'object') return Promise.resolve();
+      return Promise.all(Object.keys(urls).map(function(k) {
+        return loadSingleSeriesCsv(k.trim().toUpperCase(), urls[k]);
+      }));
     }
 
     function setImageWithFallback(container, url, fallbackClass, fallbackText, altText) {
       container.innerHTML = '';
       if (!url) {
-        const span = document.createElement('span');
-        span.className = fallbackClass;
-        span.textContent = fallbackText;
-        container.appendChild(span);
-        return;
+        var span = document.createElement('span');
+        span.className = fallbackClass; span.textContent = fallbackText;
+        container.appendChild(span); return;
       }
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = altText;
+      var img = document.createElement('img');
+      img.src = url; img.alt = altText;
       img.onerror = function() {
-        const span = document.createElement('span');
-        span.className = fallbackClass;
-        span.textContent = fallbackText;
-        container.innerHTML = '';
-        container.appendChild(span);
+        var span = document.createElement('span');
+        span.className = fallbackClass; span.textContent = fallbackText;
+        container.innerHTML = ''; container.appendChild(span);
       };
       container.appendChild(img);
     }
 
-    async function loadFeed() {
-      try {
-        const res = await fetch('feed.json?t=' + Date.now());
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+    function createPlainNumberSpan(num) {
+      var span = document.createElement('span');
+      span.className = 'result-num'; span.textContent = num;
+      return span;
+    }
 
-        if (data.leftLogo) {
-          setImageWithFallback(
-            document.getElementById('leftLogoBox'),
-            data.leftLogo.url,
-            'hvtv-fallback',
-            data.leftLogo.fallbackText || 'HVTV',
-            'HVTV'
-          );
-        }
+    function showItem(index) {
+      var item = items[index];
+      var seriesBox = document.getElementById('seriesBox');
+      var headerEl = document.getElementById('headlineHeader');
+      var bodyEl = document.getElementById('headlineBody');
 
-        if (data.rightLogo) {
-          setImageWithFallback(
-            document.getElementById('rightLogoBox'),
-            data.rightLogo.url,
-            'right-fallback',
-            data.rightLogo.fallbackText || 'iRacing',
-            'iRacing'
-          );
-        }
+      setImageWithFallback(seriesBox, item.seriesLogoUrl, 'series-fallback', item.seriesFallback || 'SERIES', item.seriesFallback || 'Series');
+      headerEl.textContent = item.header || '';
+      bodyEl.innerHTML = '';
 
-        if (data.delaySeconds) {
-          delayMs = data.delaySeconds * 1000;
-        }
+      if (Array.isArray(item.results) && item.results.length > 0) {
+        var seriesKey = (item.seriesId || item.seriesFallback || '').trim().toUpperCase();
+        var activeDrivers = seriesDriverMaps[seriesKey] || {};
+        var row = document.createElement('div');
+        row.className = 'results-row';
 
-        if (Array.isArray(data.items) && data.items.length > 0) {
-items = data.items;
-showItem(0);
-setInterval(nextItem, delayMs);
-}
-loadAllCsvs(data.seriesCsvUrls).then(() => {
-if (items.length > 0) showItem(currentIndex);
-});
-} catch (err) {
-document.getElementById('headlineHeader').textContent = 'feed.json Error';
-document.getElementById('headlineBody').textContent = err.message;
-}
-}
-function createPlainNumberSpan(num) {
-const span = document.createElement('span');
-span.className = 'result-num';
-span.textContent = num;
-return span;
-}
-function showItem(index) {
-const item = items[index];
-const seriesBox = document.getElementById('seriesBox');
-const headerEl = document.getElementById('headlineHeader');
-const bodyEl = document.getElementById('headlineBody');
-setImageWithFallback(
-seriesBox,
-item.seriesLogoUrl,
-'series-fallback',
-item.seriesFallback || 'SERIES',
-item.seriesFallback || 'Series'
-);
-headerEl.textContent = item.header || '';
-bodyEl.innerHTML = '';
-if (Array.isArray(item.results) && item.results.length > 0) {
-const seriesKey = (item.seriesId || item.seriesFallback || '').trim().toUpperCase();
-const activeSeriesDrivers = seriesDriverMaps[seriesKey] || {};
-const row = document.createElement('div');
-row.className = 'results-row';
-item.results.forEach(r => {
-const entry = document.createElement('div');
-entry.className = 'result-entry';
-const posSpan = document.createElement('span');
-posSpan.className = 'result-pos';
-posSpan.textContent = r.pos;
-entry.appendChild(posSpan);
-const cleanId = String(r.id || '').trim();
-const cleanNum = String(r.num || '').replace(/^#/, '').trim();
-if (cleanId) {
-const seriesImg = seriesKey ? 'numbers/' + seriesKey + '/' + cleanId + '.png' : 'numbers/' + cleanId + '.png';
-const defaultImg = 'numbers/' + cleanId + '.png';
-const img = document.createElement('img');
-img.className = 'result-num-img';
-img.alt = cleanNum;
-img.src = r.numImg || seriesImg;
-let triedDefault = false;
-img.onerror = function() {
-if (!r.numImg && !triedDefault && img.src.indexOf(defaultImg) === -1) {
-triedDefault = true;
-img.src = defaultImg;
-} else {
-entry.replaceChild(createPlainNumberSpan(cleanNum), img);
-}
-};
-entry.appendChild(img);
-} else {
-entry.appendChild(createPlainNumberSpan(cleanNum));
-}
-const driverName = r.name || (cleanId ? activeSeriesDrivers[cleanId.toUpperCase()] : '');
-if (driverName) {
-const nameSpan = document.createElement('span');
-nameSpan.className = 'result-name';
-nameSpan.textContent = driverName;
-entry.appendChild(nameSpan);
-}
-row.appendChild(entry);
-});
-bodyEl.appendChild(row);
-} else {
-bodyEl.textContent = item.body || '';
-}
-}
-function nextItem() {
-const area = document.getElementById('headlineArea');
-area.classList.add('fade-out');
-setTimeout(() => {
-currentIndex = (currentIndex + 1) % items.length;
-showItem(currentIndex);
-area.classList.remove('fade-out');
-}, 350);
-}
-loadFeed();
+        item.results.forEach(function(r) {
+          var entry = document.createElement('div');
+          entry.className = 'result-entry';
+
+          var posSpan = document.createElement('span');
+          posSpan.className = 'result-pos'; posSpan.textContent = r.pos;
+          entry.appendChild(posSpan);
+
+          var cleanId = String(r.id || '').trim();
+          var cleanNum = String(r.num || '').replace(/^#/, '').trim();
+
+          if (cleanId) {
+            var seriesImg = seriesKey ? 'numbers/' + seriesKey + '/' + cleanId + '.png' : 'numbers/' + cleanId + '.png';
+            var defaultImg = 'numbers/' + cleanId + '.png';
+            var img = document.createElement('img');
+            img.className = 'result-num-img'; img.alt = cleanNum; img.src = r.numImg || seriesImg;
+            var triedDefault = false;
+            img.onerror = function() {
+              if (!r.numImg && !triedDefault && img.src.indexOf(defaultImg) === -1) {
+                triedDefault = true; img.src = defaultImg;
+              } else {
+                entry.replaceChild(createPlainNumberSpan(cleanNum), img);
+              }
+            };
+            entry.appendChild(img);
+          } else {
+            entry.appendChild(createPlainNumberSpan(cleanNum));
+          }
+
+          var driverName = r.name || (cleanId ? activeDrivers[cleanId.toUpperCase()] : '');
+          if (driverName) {
+            var nameSpan = document.createElement('span');
+            nameSpan.className = 'result-name'; nameSpan.textContent = driverName;
+            entry.appendChild(nameSpan);
+          }
+          row.appendChild(entry);
+        });
+        bodyEl.appendChild(row);
+      } else {
+        bodyEl.textContent = item.body || '';
+      }
+    }
+
+    function nextItem() {
+      var area = document.getElementById('headlineArea');
+      area.classList.add('fade-out');
+      setTimeout(function() {
+        currentIndex = (currentIndex + 1) % items.length;
+        showItem(currentIndex);
+        area.classList.remove('fade-out');
+      }, 350);
+    }
+
+    function loadFeed() {
+      fetch('feed.json?t=' + Date.now())
+        .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(function(data) {
+          if (data.leftLogo) setImageWithFallback(document.getElementById('leftLogoBox'), data.leftLogo.url, 'hvtv-fallback', data.leftLogo.fallbackText || 'HVTV', 'HVTV');
+          if (data.rightLogo) setImageWithFallback(document.getElementById('rightLogoBox'), data.rightLogo.url, 'right-fallback', data.rightLogo.fallbackText || 'iRacing', 'iRacing');
+          if (data.delaySeconds) delayMs = data.delaySeconds * 1000;
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            items = data.items; showItem(0); setInterval(nextItem, delayMs);
+          }
+          return loadAllCsvs(data.seriesCsvUrls);
+        })
+        .then(function() { if (items.length > 0) showItem(currentIndex); })
+        .catch(function(err) {
+          document.getElementById('headlineHeader').textContent = 'feed.json Error';
+          document.getElementById('headlineBody').textContent = err.message;
+        });
+    }
+
+    loadFeed();
+  </script>
+</body>
+</html>
