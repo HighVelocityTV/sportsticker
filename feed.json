@@ -1,125 +1,103 @@
-[
+{
+  "leftLogo": {
+    "url": "images/hvtvnewtransWHITE.png",
+    "fallbackText": "HVTV"
+  },
+  "rightLogo": {
+    "url": "images/iRacing-Stacked-BW-White.png",
+    "fallbackText": "iRacing"
+  },
+  "delaySeconds": 6,
+  "items": [
     {
-        "topic" : "Full Width",
-        "items" : [
-            [
-                {
-                    "type" : "full",
-                    "messages" : [
-                        "This is a short message.",
-                        "This is a longer message that should scroll off to the left because it's long."
-                    ]
-                }
-            ]
-        ]
+      "seriesLogoUrl": "images/SAAC.png",
+      "seriesFallback": "SAAC CUP SERIES",
+      "header": "SAAC Cup Series • Schedule",
+      "body": "Live Thursdays on HVTV • Next Race: Track TBD"
     },
     {
-        "topic" : "Badges",
-        "items" : [
-            [
-                {
-                    "type" : "full-with-badge",
-                    "badgeColor" : "blue",
-                    "badgeText" : "Badge One",
-                    "messages" : [
-                        "Messages can have descriptive badges as well."
-                    ]
-                }
-            ],
-            [
-                {
-                    "type" : "full-with-badge",
-                    "badgeColor" : "orange",
-                    "badgeText" : "Badge Two",
-                    "messages" : [
-                        "Badges can be any color you desire!",
-                        "All feed types can also contain multiple messages."
-                    ]
-                }
-            ]
-        ]
+      "seriesLogoUrl": "images/SAAC.png",
+      "seriesFallback": "SAAC CUP SERIES",
+      "header": "SAAC Cup Series • Points Standings",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
     },
     {
-        "topic" : "Match-ups",
-        "items" : [
-            [
-                {
-                    "type" : "matchup",
-                    "team1" : {
-                        "logo" : "images/afcw_denver-only.png",
-                        "name" : "Denver",
-                        "rank" : "1"
-                    },
-                    "team2" : {
-                        "logo" : "images/afcs_indianapolis-only.png",
-                        "name" : "Indianapolis",
-                        "rank" : null
-                    },
-                    "messages" : [
-                        "Show upcoming matchups with logos and optional rankings.",
-                        "Pretty cool, eh?"
-                    ]
-                }
-            ],
-            [
-                {
-                    "type" : "matchup",
-                    "team1" : {
-                        "logo" : "images/nfcn_chicago-only.png",
-                        "name" : "Chicago"
-                    },
-                    "team2" : {
-                        "logo" : "images/nfcn_greenbay-only.png",
-                        "name" : "Green Bay"
-                    },
-                    "messages" : [
-                        "Another matchup."
-                    ]
-                }
-            ]
-        ]
+      "seriesLogoUrl": "images/SAAC.png",
+      "seriesFallback": "SAAC CUP SERIES",
+      "header": "SAAC Cup Series • Last Race Results",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
     },
     {
-        "topic" : "Scores",
-        "items" : [
-            [
-                {
-                    "type" : "scores",
-                    "isFinal" : true,
-                    "team1" : {
-                        "rank" : 12,
-                        "name" : "Cowboys",
-                        "points" : 41
-                    },
-                    "team2" : {
-                        "rank" : 1,
-                        "name" : "Broncos",
-                        "points" : 44
-                    },
-                    "messages" : [
-                        "Scores can be displayed 2 different ways.",
-                        "This is the default scores template.",
-                        "If the score is final, the winner is highlighted."
-                    ]
-                },
-                {
-                    "type" : "scores-abbr",
-                    "isFinal" : true,
-                    "team1" : {
-                        "abbr" : "Dal",
-                        "points" : 41
-                    },
-                    "team2" : {
-                        "rank" : 1,
-                        "abbr" : "Den",
-                        "points" : 44
-                    },
-                    "messages" : [
-                        "This is the abbreviated scores template.",
-                        "More room for details."
-                    ]
-                }
-            ]
-        ]
+      "seriesLogoUrl": "images/ACCiPS_logo.png",
+      "seriesFallback": "ARC",
+      "header": "ARC • Schedule",
+      "body": "Live Fridays on HVTV • Next Race: Track TBD"
+    },
+    {
+      "seriesLogoUrl": "images/ACCiPS_logo.png",
+      "seriesFallback": "ARC",
+      "header": "ARC • Points Standings",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
+    },
+    {
+      "seriesLogoUrl": "images/ACCiPS_logo.png",
+      "seriesFallback": "ARC",
+      "header": "ARC • Last Race Results",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
+    },
+    {
+      "seriesLogoUrl": "images/isnf.png",
+      "seriesFallback": "iSNF",
+      "header": "iSNF • Schedule",
+      "body": "Live Saturdays on HVTV • Next Race: Track TBD"
+    },
+    {
+      "seriesLogoUrl": "images/isnf.png",
+      "seriesFallback": "iSNF",
+      "header": "iSNF • Points Standings",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
+    },
+    {
+      "seriesLogoUrl": "images/isnf.png",
+      "seriesFallback": "iSNF",
+      "header": "iSNF • Last Race Results",
+      "results": [
+        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
+        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
+        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
+        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+      ]
     }
-]
+  ]
+}
