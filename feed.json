@@ -70,14 +70,14 @@
     },
     {
       "seriesId": "ISNF",
-      "seriesLogoUrl": "images/isnf.png",
+      "seriesLogoUrl": "images/iSNF.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Schedule",
       "body": "Live Saturdays on HVTV • Next Race: Track TBD"
     },
     {
       "seriesId": "ISNF",
-      "seriesLogoUrl": "images/isnf.png",
+      "seriesLogoUrl": "images/iSNF.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Points Standings",
       "results": [
@@ -87,7 +87,7 @@
     },
     {
       "seriesId": "ISNF",
-      "seriesLogoUrl": "images/isnf.png",
+      "seriesLogoUrl": "images/iSNF.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Last Race Results",
       "results": [
