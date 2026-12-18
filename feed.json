@@ -53,10 +53,11 @@
       "seriesLogoUrl": "images/ACCiPS_logo.png",
       "seriesFallback": "ARC",
       "header": "ARC • Points Standings",
-      "results": [
-        { "pos": "1", "id": "10452", "num": "18" },
-        { "pos": "2", "id": "77210", "num": "9" }
-      ]
+   "results": [
+     { "pos": "1", "id": "553477", "num": "42" },
+     { "pos": "2", "id": "845260", "num": "18" },
+     { "pos": "3", "id": "667651", "num": "9" }
+   ]
     },
     {
       "seriesId": "ARC",
