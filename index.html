@@ -240,7 +240,7 @@
     function normalizeHex(val, fallback) {
       if (!val) return fallback;
       const clean = val.trim().replace(/^['"]+|['"]+$/g, '');
-      if (!clean) return fallback;
+      if (!clean || !/^[0-9A-Fa-f]{3,8}$|^#[0-9A-Fa-f]{3,8}$/.test(clean)) return fallback;
       return clean.startsWith('#') ? clean : '#' + clean;
     }
 
@@ -275,16 +275,17 @@
         let headerRowIdx = 0;
         for (let i = 0; i < Math.min(rows.length, 5); i++) {
           const upper = rows[i].toUpperCase();
-          if (upper.includes('DRIVER') || upper.includes('ID') || upper.includes('NUM')) {
+          if (upper.includes('DRIVER ID') || upper.includes('COL1')) {
             headerRowIdx = i;
             break;
           }
         }
 
         const headers = parseCsvLine(rows[headerRowIdx]).map(h => h.toUpperCase());
-        const idIdx = headers.findIndex(h => h.includes('DRIVER ID') || h === 'ID');
-        const bgIdx = headers.findIndex(h => h.includes('BG') || h.includes('BACK') || h.includes('PRIMARY'));
-        const textIdx = headers.findIndex(h => h.includes('TEXT') || h.includes('FONT') || h.includes('NUMCOLOR'));
+        const idIdx = headers.findIndex(h => h === 'DRIVER ID' || h.includes('DRIVER ID'));
+        const bgIdx = headers.findIndex(h => h === 'COL1');
+        const textIdx = headers.findIndex(h => h === 'TCOL1');
+        const textAltIdx = headers.findIndex(h => h === 'TCOL2');
 
         if (idIdx === -1) return;
 
@@ -292,15 +293,17 @@
         for (let i = headerRowIdx + 1; i < rows.length; i++) {
           const cols = parseCsvLine(rows[i]);
           const driverId = (cols[idIdx] || '').trim().toUpperCase();
-          if (!driverId) continue;
+          if (!driverId || driverId === 'HEADER') continue;
+
+          const rawText = (textIdx !== -1 && cols[textIdx]) ? cols[textIdx] : (textAltIdx !== -1 ? cols[textAltIdx] : '');
 
           seriesColorMaps[seriesKey][driverId] = {
             bg: bgIdx !== -1 ? normalizeHex(cols[bgIdx], '#E4002B') : '#E4002B',
-            text: textIdx !== -1 ? normalizeHex(cols[textIdx], '#FFFFFF') : '#FFFFFF'
+            text: normalizeHex(rawText, '#FFFFFF')
           };
         }
       } catch (err) {
-        console.error(`Error loading CSV for ${seriesKey}:`, err);
+        console.error('Error loading CSV for ' + seriesKey + ':', err);
       }
     }
 
@@ -315,25 +318,20 @@
     async function loadFeed() {
       try {
         const res = await fetch('feed.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-
-        await loadAllCsvs(data.seriesCsvUrls);
 
         if (data.leftLogo) {
           const leftBox = document.getElementById('leftLogoBox');
           if (data.leftLogo.url) {
-            leftBox.innerHTML = `<img src="${data.leftLogo.url}" alt="HVTV" onerror="this.outerHTML='<span class=\\'hvtv-fallback\\'>${data.leftLogo.fallbackText || 'HVTV'}</span>'">`;
-          } else {
-            leftBox.innerHTML = `<span class="hvtv-fallback">${data.leftLogo.fallbackText || 'HVTV'}</span>`;
+            leftBox.innerHTML = '<img src="' + data.leftLogo.url + '" alt="HVTV" onerror="this.outerHTML=\'<span class=\\\'hvtv-fallback\\\'>' + (data.leftLogo.fallbackText || 'HVTV') + '</span>\'">';
           }
         }
 
         if (data.rightLogo) {
           const rightBox = document.getElementById('rightLogoBox');
           if (data.rightLogo.url) {
-            rightBox.innerHTML = `<img src="${data.rightLogo.url}" alt="iRacing" onerror="this.outerHTML='<span class=\\'right-fallback\\'>${data.rightLogo.fallbackText || 'iRacing'}</span>'">`;
-          } else {
-            rightBox.innerHTML = `<span class="right-fallback">${data.rightLogo.fallbackText || 'iRacing'}</span>`;
+            rightBox.innerHTML = '<img src="' + data.rightLogo.url + '" alt="iRacing" onerror="this.outerHTML=\'<span class=\\\'right-fallback\\\'>' + (data.rightLogo.fallbackText || 'iRacing') + '</span>\'">';
           }
         }
 
@@ -346,8 +344,13 @@
           showItem(0);
           setInterval(nextItem, delayMs);
         }
+
+        loadAllCsvs(data.seriesCsvUrls).then(() => {
+          if (items.length > 0) showItem(currentIndex);
+        });
       } catch (err) {
-        console.error('Error loading feed.json:', err);
+        document.getElementById('headlineHeader').textContent = 'feed.json Error';
+        document.getElementById('headlineBody').textContent = err.message;
       }
     }
 
