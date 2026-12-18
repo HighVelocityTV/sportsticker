@@ -164,15 +164,15 @@
       color: #D4E137;
     }
 
+    /* Plain IRL NBC Broadcast Number Style (No Background Box) */
     .result-num {
       display: inline-block;
-      padding: 1px 10px;
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 900;
       font-style: italic;
-      border-radius: 3px;
-      transform: skewX(-12deg);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+      line-height: 1;
     }
 
     .result-num-img {
@@ -235,85 +235,6 @@
     let items = [];
     let currentIndex = 0;
     let delayMs = 6000;
-    let seriesColorMaps = {};
-
-    function normalizeHex(val, fallback) {
-      if (!val) return fallback;
-      const clean = val.trim().replace(/^['"]+|['"]+$/g, '');
-      if (!clean || !/^#?[0-9A-Fa-f]{3,8}$/.test(clean)) return fallback;
-      return clean.startsWith('#') ? clean : '#' + clean;
-    }
-
-    function parseCsvLine(line) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
-    }
-
-    async function loadSingleSeriesCsv(seriesKey, csvUrl) {
-      if (!csvUrl || csvUrl.includes('PASTE_')) return;
-      try {
-        const sep = csvUrl.includes('?') ? '&' : '?';
-        const res = await fetch(csvUrl + sep + 't=' + Date.now());
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).filter(r => r.trim() !== '');
-        if (rows.length < 2) return;
-
-        let headerRowIdx = 0;
-        for (let i = 0; i < Math.min(rows.length, 5); i++) {
-          const upper = rows[i].toUpperCase();
-          if (upper.includes('DRIVER ID') || upper.includes('COL1')) {
-            headerRowIdx = i;
-            break;
-          }
-        }
-
-        const headers = parseCsvLine(rows[headerRowIdx]).map(h => h.toUpperCase());
-        const idIdx = headers.findIndex(h => h === 'DRIVER ID' || h.includes('DRIVER ID'));
-        const bgIdx = headers.findIndex(h => h === 'COL1');
-        const textIdx = headers.findIndex(h => h === 'TCOL1');
-        const textAltIdx = headers.findIndex(h => h === 'TCOL2');
-
-        if (idIdx === -1) return;
-
-        seriesColorMaps[seriesKey] = {};
-        for (let i = headerRowIdx + 1; i < rows.length; i++) {
-          const cols = parseCsvLine(rows[i]);
-          const driverId = (cols[idIdx] || '').trim().toUpperCase();
-          if (!driverId || driverId === 'HEADER') continue;
-
-          const rawText = (textIdx !== -1 && cols[textIdx]) ? cols[textIdx] : (textAltIdx !== -1 ? cols[textAltIdx] : '');
-
-          seriesColorMaps[seriesKey][driverId] = {
-            bg: bgIdx !== -1 ? normalizeHex(cols[bgIdx], '#E4002B') : '#E4002B',
-            text: normalizeHex(rawText, '#FFFFFF')
-          };
-        }
-      } catch (err) {
-        console.error('Error loading CSV for ' + seriesKey + ':', err);
-      }
-    }
-
-    async function loadAllCsvs(seriesCsvUrls) {
-      if (!seriesCsvUrls || typeof seriesCsvUrls !== 'object') return;
-      const tasks = Object.entries(seriesCsvUrls).map(([key, url]) =>
-        loadSingleSeriesCsv(key.trim().toUpperCase(), url)
-      );
-      await Promise.all(tasks);
-    }
 
     function setImageWithFallback(container, url, fallbackClass, fallbackText, altText) {
       container.innerHTML = '';
@@ -372,21 +293,15 @@
           showItem(0);
           setInterval(nextItem, delayMs);
         }
-
-        loadAllCsvs(data.seriesCsvUrls).then(() => {
-          if (items.length > 0) showItem(currentIndex);
-        });
       } catch (err) {
         document.getElementById('headlineHeader').textContent = 'feed.json Error';
         document.getElementById('headlineBody').textContent = err.message;
       }
     }
 
-    function createBadgeSpan(num, bg, fg) {
+    function createPlainNumberSpan(num) {
       const span = document.createElement('span');
       span.className = 'result-num';
-      span.style.backgroundColor = bg;
-      span.style.color = fg;
       span.textContent = num;
       return span;
     }
@@ -410,7 +325,6 @@
 
       if (Array.isArray(item.results) && item.results.length > 0) {
         const seriesKey = (item.seriesId || item.seriesFallback || '').trim().toUpperCase();
-        const activeSeriesMap = seriesColorMaps[seriesKey] || {};
         const row = document.createElement('div');
         row.className = 'results-row';
 
@@ -425,9 +339,6 @@
 
           const cleanId = String(r.id || '').trim();
           const cleanNum = String(r.num || '').replace(/^#/, '').trim();
-          const mapped = activeSeriesMap[cleanId.toUpperCase()] || {};
-          const bg = r.numBg || mapped.bg || '#E4002B';
-          const fg = r.numColor || mapped.text || '#FFFFFF';
 
           if (cleanId) {
             const seriesImg = seriesKey ? 'numbers/' + seriesKey + '/' + cleanId + '.png' : 'numbers/' + cleanId + '.png';
@@ -444,12 +355,12 @@
                 triedDefault = true;
                 img.src = defaultImg;
               } else {
-                entry.replaceChild(createBadgeSpan(cleanNum, bg, fg), img);
+                entry.replaceChild(createPlainNumberSpan(cleanNum), img);
               }
             };
             entry.appendChild(img);
           } else {
-            entry.appendChild(createBadgeSpan(cleanNum, bg, fg));
+            entry.appendChild(createPlainNumberSpan(cleanNum));
           }
 
           row.appendChild(entry);
@@ -471,7 +382,3 @@
       }, 350);
     }
 
-    loadFeed();
-  </script>
-</body>
-</html>
