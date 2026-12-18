@@ -1,4 +1,9 @@
 {
+  "seriesCsvUrls": {
+    "SAAC": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQFkTv9DjpP4yOf8LxoJfbwGL4ksE6Ptqk9B26Nq_0n-qtjt8KfylKz1-X1JQt0CzFwfsSbO-NUyse6/pub?gid=0&single=true&output=csv",
+    "ARC": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDdVs62xrmtnrBfNI7RMZl18Cd_9oJd4itiPaVoYNoz6L7aYnNMTuD1fOPTBCZ0CGaeo1zycyreu9P/pub?gid=0&single=true&output=csv",
+    "ISNF": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6tigJiPDAYyu0vsnGI2qZIzM_y1PT8KoF4NyIVuAmCmDDfxQ_Np4vAHR77hxLmjeJLLWsWitEzqwb/pub?gid=0&single=true&output=csv"
+  },
   "leftLogo": {
     "url": "images/hvtvnewtransWHITE.png",
     "fallbackText": "HVTV"
@@ -10,93 +15,84 @@
   "delaySeconds": 6,
   "items": [
     {
+      "seriesId": "SAAC",
       "seriesLogoUrl": "images/SAAC.png",
       "seriesFallback": "SAAC CUP SERIES",
       "header": "SAAC Cup Series • Schedule",
       "body": "Live Thursdays on HVTV • Next Race: Track TBD"
     },
     {
+      "seriesId": "SAAC",
       "seriesLogoUrl": "images/SAAC.png",
       "seriesFallback": "SAAC CUP SERIES",
       "header": "SAAC Cup Series • Points Standings",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "42" },
+        { "pos": "2", "id": "88921", "num": "18" }
       ]
     },
     {
+      "seriesId": "SAAC",
       "seriesLogoUrl": "images/SAAC.png",
       "seriesFallback": "SAAC CUP SERIES",
       "header": "SAAC Cup Series • Last Race Results",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "42" },
+        { "pos": "2", "id": "88921", "num": "18" }
       ]
     },
     {
+      "seriesId": "ARC",
       "seriesLogoUrl": "images/ACCiPS_logo.png",
       "seriesFallback": "ARC",
       "header": "ARC • Schedule",
       "body": "Live Fridays on HVTV • Next Race: Track TBD"
     },
     {
+      "seriesId": "ARC",
       "seriesLogoUrl": "images/ACCiPS_logo.png",
       "seriesFallback": "ARC",
       "header": "ARC • Points Standings",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "18" },
+        { "pos": "2", "id": "77210", "num": "9" }
       ]
     },
     {
+      "seriesId": "ARC",
       "seriesLogoUrl": "images/ACCiPS_logo.png",
       "seriesFallback": "ARC",
       "header": "ARC • Last Race Results",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "18" },
+        { "pos": "2", "id": "77210", "num": "9" }
       ]
     },
     {
-      "seriesLogoUrl": "images/iSNF.png",
+      "seriesId": "ISNF",
+      "seriesLogoUrl": "images/isnf.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Schedule",
       "body": "Live Saturdays on HVTV • Next Race: Track TBD"
     },
     {
-      "seriesLogoUrl": "images/iSNF.png",
+      "seriesId": "ISNF",
+      "seriesLogoUrl": "images/isnf.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Points Standings",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "24" },
+        { "pos": "2", "id": "88921", "num": "11" }
       ]
     },
     {
-      "seriesLogoUrl": "images/iSNF.png",
+      "seriesId": "ISNF",
+      "seriesLogoUrl": "images/isnf.png",
       "seriesFallback": "iSNF",
       "header": "iSNF • Last Race Results",
       "results": [
-        { "pos": "1", "num": "1", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "2", "num": "2", "numBg": "#0077C8", "numColor": "#FFFFFF" },
-        { "pos": "3", "num": "3", "numBg": "#F5B800", "numColor": "#08111C" },
-        { "pos": "4", "num": "4", "numBg": "#E4002B", "numColor": "#FFFFFF" },
-        { "pos": "5", "num": "5", "numBg": "#FF671F", "numColor": "#FFFFFF" }
+        { "pos": "1", "id": "10452", "num": "24" },
+        { "pos": "2", "id": "88921", "num": "11" }
       ]
     }
   ]
