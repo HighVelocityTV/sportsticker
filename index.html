@@ -22,7 +22,6 @@
       font-family: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
     }
 
-    /* Main Bottom Ticker Bar */
     .nbc-ticker {
       position: fixed;
       bottom: 0;
@@ -37,7 +36,6 @@
       color: #FFFFFF;
     }
 
-    /* Far-Left Black HVTV Box */
     .left-logo-box {
       width: 210px;
       min-width: 210px;
@@ -71,7 +69,6 @@
       font-style: italic;
     }
 
-    /* Series Logo Slot with Downward Pointer */
     .series-box {
       position: relative;
       width: 220px;
@@ -82,7 +79,6 @@
       padding: 8px 20px;
     }
 
-    /* Small Downward Triangle Notch on Top Border */
     .series-box::before {
       content: "";
       position: absolute;
@@ -114,7 +110,6 @@
       white-space: nowrap;
     }
 
-    /* Center Two-Line Content Area */
     .headline-area {
       flex: 1;
       display: flex;
@@ -151,7 +146,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Horizontal Results / Standings Row */
     .results-row {
       display: flex;
       align-items: center;
@@ -181,7 +175,15 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
     }
 
-    /* Far-Right Logo Slot (iRacing) */
+    .result-num-img {
+      height: 28px;
+      width: auto;
+      max-width: 68px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+    }
+
     .right-logo-box {
       width: 190px;
       min-width: 190px;
@@ -233,13 +235,90 @@
     let items = [];
     let currentIndex = 0;
     let delayMs = 6000;
+    let seriesColorMaps = {};
+
+    function normalizeHex(val, fallback) {
+      if (!val) return fallback;
+      const clean = val.trim().replace(/^['"]+|['"]+$/g, '');
+      if (!clean) return fallback;
+      return clean.startsWith('#') ? clean : '#' + clean;
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    async function loadSingleSeriesCsv(seriesKey, csvUrl) {
+      if (!csvUrl || csvUrl.includes('PASTE_')) return;
+      try {
+        const sep = csvUrl.includes('?') ? '&' : '?';
+        const res = await fetch(csvUrl + sep + 't=' + Date.now());
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(r => r.trim() !== '');
+        if (rows.length < 2) return;
+
+        let headerRowIdx = 0;
+        for (let i = 0; i < Math.min(rows.length, 5); i++) {
+          const upper = rows[i].toUpperCase();
+          if (upper.includes('DRIVER') || upper.includes('ID') || upper.includes('NUM')) {
+            headerRowIdx = i;
+            break;
+          }
+        }
+
+        const headers = parseCsvLine(rows[headerRowIdx]).map(h => h.toUpperCase());
+        const idIdx = headers.findIndex(h => h.includes('DRIVER ID') || h === 'ID');
+        const bgIdx = headers.findIndex(h => h.includes('BG') || h.includes('BACK') || h.includes('PRIMARY'));
+        const textIdx = headers.findIndex(h => h.includes('TEXT') || h.includes('FONT') || h.includes('NUMCOLOR'));
+
+        if (idIdx === -1) return;
+
+        seriesColorMaps[seriesKey] = {};
+        for (let i = headerRowIdx + 1; i < rows.length; i++) {
+          const cols = parseCsvLine(rows[i]);
+          const driverId = (cols[idIdx] || '').trim().toUpperCase();
+          if (!driverId) continue;
+
+          seriesColorMaps[seriesKey][driverId] = {
+            bg: bgIdx !== -1 ? normalizeHex(cols[bgIdx], '#E4002B') : '#E4002B',
+            text: textIdx !== -1 ? normalizeHex(cols[textIdx], '#FFFFFF') : '#FFFFFF'
+          };
+        }
+      } catch (err) {
+        console.error(`Error loading CSV for ${seriesKey}:`, err);
+      }
+    }
+
+    async function loadAllCsvs(seriesCsvUrls) {
+      if (!seriesCsvUrls || typeof seriesCsvUrls !== 'object') return;
+      const tasks = Object.entries(seriesCsvUrls).map(([key, url]) =>
+        loadSingleSeriesCsv(key.trim().toUpperCase(), url)
+      );
+      await Promise.all(tasks);
+    }
 
     async function loadFeed() {
       try {
         const res = await fetch('feed.json?t=' + Date.now());
         const data = await res.json();
 
-        // Left Logo (HVTV)
+        await loadAllCsvs(data.seriesCsvUrls);
+
         if (data.leftLogo) {
           const leftBox = document.getElementById('leftLogoBox');
           if (data.leftLogo.url) {
@@ -249,7 +328,6 @@
           }
         }
 
-        // Right Logo (iRacing)
         if (data.rightLogo) {
           const rightBox = document.getElementById('rightLogoBox');
           if (data.rightLogo.url) {
@@ -279,41 +357,4 @@
       const headerEl = document.getElementById('headlineHeader');
       const bodyEl = document.getElementById('headlineBody');
 
-      // Update Series Logo or Badge
       if (item.seriesLogoUrl) {
-        seriesBox.innerHTML = `<img src="${item.seriesLogoUrl}" alt="${item.seriesFallback || 'Series'}" onerror="this.outerHTML='<span class=\\'series-fallback\\'>${item.seriesFallback || 'SERIES'}</span>'">`;
-      } else {
-        seriesBox.innerHTML = `<span class="series-fallback">${item.seriesFallback || 'SERIES'}</span>`;
-      }
-
-      // Update Top Header Line
-      headerEl.textContent = item.header || '';
-
-      // Render Results Badges OR Standard Text Line
-      if (Array.isArray(item.results) && item.results.length > 0) {
-        const badgesHtml = item.results.map(r => `
-          <div class="result-entry">
-            <span class="result-pos">${r.pos}</span>
-            <span class="result-num" style="background-color: ${r.numBg || '#E4002B'}; color: ${r.numColor || '#FFFFFF'};">${r.num}</span>
-          </div>
-        `).join('');
-        bodyEl.innerHTML = `<div class="results-row">${badgesHtml}</div>`;
-      } else {
-        bodyEl.textContent = item.body || '';
-      }
-    }
-
-    function nextItem() {
-      const area = document.getElementById('headlineArea');
-      area.classList.add('fade-out');
-      setTimeout(() => {
-        currentIndex = (currentIndex + 1) % items.length;
-        showItem(currentIndex);
-        area.classList.remove('fade-out');
-      }, 350);
-    }
-
-    loadFeed();
-  </script>
-</body>
-</html>
