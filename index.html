@@ -374,3 +374,88 @@
         }
 
         loadAllCsvs(data.seriesCsvUrls).then(() => {
+
+      if (items.length > 0) showItem(currentIndex);
+});
+} catch (err) {
+document.getElementById('headlineHeader').textContent = 'feed.json Error';
+document.getElementById('headlineBody').textContent = err.message;
+}
+}
+function createBadgeSpan(num, bg, fg) {
+const span = document.createElement('span');
+span.className = 'result-num';
+span.style.backgroundColor = bg;
+span.style.color = fg;
+span.textContent = num;
+return span;
+}
+function showItem(index) {
+const item = items[index];
+const seriesBox = document.getElementById('seriesBox');
+const headerEl = document.getElementById('headlineHeader');
+const bodyEl = document.getElementById('headlineBody');
+setImageWithFallback(
+seriesBox,
+item.seriesLogoUrl,
+'series-fallback',
+item.seriesFallback || 'SERIES',
+item.seriesFallback || 'Series'
+);
+headerEl.textContent = item.header || '';
+bodyEl.innerHTML = '';
+if (Array.isArray(item.results) && item.results.length > 0) {
+const seriesKey = (item.seriesId || item.seriesFallback || '').trim().toUpperCase();
+const activeSeriesMap = seriesColorMaps[seriesKey] || {};
+const row = document.createElement('div');
+row.className = 'results-row';
+item.results.forEach(r => {
+const entry = document.createElement('div');
+entry.className = 'result-entry';
+const posSpan = document.createElement('span');
+posSpan.className = 'result-pos';
+posSpan.textContent = r.pos;
+entry.appendChild(posSpan);
+const cleanId = String(r.id || '').trim();
+const cleanNum = String(r.num || '').replace(/^#/, '').trim();
+const mapped = activeSeriesMap[cleanId.toUpperCase()] || {};
+const bg = r.numBg || mapped.bg || '#E4002B';
+const fg = r.numColor || mapped.text || '#FFFFFF';
+if (cleanId) {
+const seriesImg = seriesKey ? 'numbers/' + seriesKey + '/' + cleanId + '.png' : 'numbers/' + cleanId + '.png';
+const defaultImg = 'numbers/' + cleanId + '.png';
+const img = document.createElement('img');
+img.className = 'result-num-img';
+img.alt = cleanNum;
+img.src = r.numImg || seriesImg;
+let triedDefault = false;
+img.onerror = function() {
+if (!r.numImg && !triedDefault && img.src.indexOf(defaultImg) === -1) {
+triedDefault = true;
+img.src = defaultImg;
+} else {
+entry.replaceChild(createBadgeSpan(cleanNum, bg, fg), img);
+}
+};
+entry.appendChild(img);
+} else {
+entry.appendChild(createBadgeSpan(cleanNum, bg, fg));
+}
+row.appendChild(entry);
+});
+bodyEl.appendChild(row);
+} else {
+bodyEl.textContent = item.body || '';
+}
+}
+function nextItem() {
+const area = document.getElementById('headlineArea');
+area.classList.add('fade-out');
+setTimeout(() => {
+currentIndex = (currentIndex + 1) % items.length;
+showItem(currentIndex);
+area.classList.remove('fade-out');
+}, 350);
+}
+loadFeed();
+
