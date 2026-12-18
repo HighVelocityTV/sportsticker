@@ -240,7 +240,7 @@
     function normalizeHex(val, fallback) {
       if (!val) return fallback;
       const clean = val.trim().replace(/^['"]+|['"]+$/g, '');
-      if (!clean || !/^[0-9A-Fa-f]{3,8}$|^#[0-9A-Fa-f]{3,8}$/.test(clean)) return fallback;
+      if (!clean || !/^#?[0-9A-Fa-f]{3,8}$/.test(clean)) return fallback;
       return clean.startsWith('#') ? clean : '#' + clean;
     }
 
@@ -315,6 +315,28 @@
       await Promise.all(tasks);
     }
 
+    function setImageWithFallback(container, url, fallbackClass, fallbackText, altText) {
+      container.innerHTML = '';
+      if (!url) {
+        const span = document.createElement('span');
+        span.className = fallbackClass;
+        span.textContent = fallbackText;
+        container.appendChild(span);
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = altText;
+      img.onerror = function() {
+        const span = document.createElement('span');
+        span.className = fallbackClass;
+        span.textContent = fallbackText;
+        container.innerHTML = '';
+        container.appendChild(span);
+      };
+      container.appendChild(img);
+    }
+
     async function loadFeed() {
       try {
         const res = await fetch('feed.json?t=' + Date.now());
@@ -322,17 +344,23 @@
         const data = await res.json();
 
         if (data.leftLogo) {
-          const leftBox = document.getElementById('leftLogoBox');
-          if (data.leftLogo.url) {
-            leftBox.innerHTML = '<img src="' + data.leftLogo.url + '" alt="HVTV" onerror="this.outerHTML=\'<span class=\\\'hvtv-fallback\\\'>' + (data.leftLogo.fallbackText || 'HVTV') + '</span>\'">';
-          }
+          setImageWithFallback(
+            document.getElementById('leftLogoBox'),
+            data.leftLogo.url,
+            'hvtv-fallback',
+            data.leftLogo.fallbackText || 'HVTV',
+            'HVTV'
+          );
         }
 
         if (data.rightLogo) {
-          const rightBox = document.getElementById('rightLogoBox');
-          if (data.rightLogo.url) {
-            rightBox.innerHTML = '<img src="' + data.rightLogo.url + '" alt="iRacing" onerror="this.outerHTML=\'<span class=\\\'right-fallback\\\'>' + (data.rightLogo.fallbackText || 'iRacing') + '</span>\'">';
-          }
+          setImageWithFallback(
+            document.getElementById('rightLogoBox'),
+            data.rightLogo.url,
+            'right-fallback',
+            data.rightLogo.fallbackText || 'iRacing',
+            'iRacing'
+          );
         }
 
         if (data.delaySeconds) {
@@ -346,18 +374,3 @@
         }
 
         loadAllCsvs(data.seriesCsvUrls).then(() => {
-          if (items.length > 0) showItem(currentIndex);
-        });
-      } catch (err) {
-        document.getElementById('headlineHeader').textContent = 'feed.json Error';
-        document.getElementById('headlineBody').textContent = err.message;
-      }
-    }
-
-    function showItem(index) {
-      const item = items[index];
-      const seriesBox = document.getElementById('seriesBox');
-      const headerEl = document.getElementById('headlineHeader');
-      const bodyEl = document.getElementById('headlineBody');
-
-      if (item.seriesLogoUrl) {
