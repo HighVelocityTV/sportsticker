@@ -54,8 +54,8 @@
       "seriesFallback": "ARC",
       "header": "ARC • Points Standings",
    "results": [
-     { "pos": "1", "id": "553477", "num": "13" },
-     { "pos": "2", "id": "845260", "num": "5" },
+     { "pos": "1", "id": "553477", "num": "13", "stat": "LEADER" },
+     { "pos": "2", "id": "845260", "num": "5", "stat": "-14" },
      { "pos": "3", "id": "667651", "num": "17" },
      { "pos": "4", "id": "576992", "num": "42" },
      { "pos": "5", "id": "792370", "num": "17" },
